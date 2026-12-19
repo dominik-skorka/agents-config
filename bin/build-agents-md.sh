@@ -1,18 +1,21 @@
 #!/usr/bin/env bash
 # Usage: build-agents-md.sh <project-name> <repo-dir>
+# Sources:
+#   general  = <agents-config>/shared/AGENTS.md and <agents-config>/shared/skills/*
+#   project  = <repo-dir>/agents/AGENTS.<project-name>.md and <repo-dir>/agents/skills/* (optional)
 # Writes into <repo-dir>:
-#   AGENTS.md       = AGENTS.md (general rules) + AGENTS.<project-name>.md (project part)
-#   .agents/skills/ = skills/* (general) + skills.<project-name>/* (project, optional)
+#   AGENTS.md       = general rules + project part
+#   .agents/skills/ = general skills + project skills
 #   .claude/skills  = symlink to ../.agents/skills
 # Edit only the sources; the generated files in the repository are overwritten.
 set -euo pipefail
 
-src="${AGENTS_DIR:-$HOME/Documents/Workspace/Praca}"
+root="${AGENTS_CONFIG_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 name="${1:-}"
 repo="${2:-}"
 [[ -n "$name" && -d "$repo" ]] || { echo "Usage: $0 <project-name> <repo-dir>" >&2; exit 1; }
-general="$src/AGENTS.md"
-project="$src/AGENTS.$name.md"
+general="$root/shared/AGENTS.md"
+project="$repo/agents/AGENTS.$name.md"
 for f in "$general" "$project"; do
   [[ -f "$f" ]] || { echo "Missing: $f" >&2; exit 1; }
 done
@@ -26,7 +29,7 @@ skills_out="$repo/.agents/skills"
 rm -rf "$skills_out"
 mkdir -p "$skills_out"
 count=0
-for dir in "$src/skills" "$src/skills.$name"; do
+for dir in "$root/shared/skills" "$repo/agents/skills"; do
   [[ -d "$dir" ]] || continue
   for skill in "$dir"/*/; do
     [[ -f "$skill/SKILL.md" ]] || continue

@@ -3,7 +3,7 @@
 # Creates ./<project-name> with our practices and a private GitHub repository.
 set -euo pipefail
 
-src="${AGENTS_DIR:-$HOME/Documents/Workspace/Praca}"
+root="${AGENTS_CONFIG_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
 name="${1:-}"
 if [[ ! "$name" =~ ^[a-z0-9][a-z0-9._-]*$ ]]; then
@@ -17,12 +17,11 @@ gh auth status >/dev/null 2>&1 || { echo "Run first: gh auth login" >&2; exit 1;
 git config user.name >/dev/null && git config user.email >/dev/null \
   || { echo "Set git config user.name and user.email first" >&2; exit 1; }
 [[ ! -e "$name" ]] || { echo "Already exists: $name" >&2; exit 1; }
-for f in AGENTS.md pull_request_template.md build-agents-md.sh; do
-  [[ -f "$src/$f" ]] || { echo "Missing: $src/$f (set AGENTS_DIR)" >&2; exit 1; }
+for f in shared/AGENTS.md shared/pull_request_template.md bin/build-agents-md.sh; do
+  [[ -f "$root/$f" ]] || { echo "Missing: $root/$f (set AGENTS_CONFIG_DIR)" >&2; exit 1; }
 done
-[[ ! -e "$src/AGENTS.$name.md" ]] || { echo "Already exists: $src/AGENTS.$name.md" >&2; exit 1; }
 
-mkdir -p "$name/.claude" "$name/.github/ISSUE_TEMPLATE"
+mkdir -p "$name/.claude" "$name/.github/ISSUE_TEMPLATE" "$name/agents"
 cd "$name"
 
 cat > README.md <<EOF
@@ -43,7 +42,7 @@ __pycache__/
 node_modules/
 EOF
 
-cat > "$src/AGENTS.$name.md" <<EOF
+cat > "agents/AGENTS.$name.md" <<EOF
 # Project: $name
 
 ## P1. Repository
@@ -58,7 +57,7 @@ cat > "$src/AGENTS.$name.md" <<EOF
 ## P3. Decisions and gotchas
 - Not Applicable yet.
 EOF
-AGENTS_DIR="$src" bash "$src/build-agents-md.sh" "$name" .
+AGENTS_CONFIG_DIR="$root" bash "$root/bin/build-agents-md.sh" "$name" .
 
 cat > .claude/settings.json <<'EOF'
 {
@@ -112,7 +111,7 @@ Write "Not Applicable" if a list is empty.
 - [ ] <path or link>: <purpose>
 EOF
 
-cp "$src/pull_request_template.md" .github/pull_request_template.md
+cp "$root/shared/pull_request_template.md" .github/pull_request_template.md
 
 git init -q -b main
 git add -A
