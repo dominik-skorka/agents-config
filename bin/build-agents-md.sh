@@ -10,7 +10,7 @@
 # Edit only the sources; the generated files in the repository are overwritten.
 set -euo pipefail
 
-root="${AGENTS_CONFIG_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+root="${AGENTS_CONFIG_DIR:-$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)}"
 name="${1:-}"
 repo="${2:-}"
 [[ -n "$name" && -d "$repo" ]] || { echo "Usage: $0 <project-name> <repo-dir>" >&2; exit 1; }

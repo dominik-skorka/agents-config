@@ -3,7 +3,7 @@
 # Creates ./<project-name> with our practices and a private GitHub repository.
 set -euo pipefail
 
-root="${AGENTS_CONFIG_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+root="${AGENTS_CONFIG_DIR:-$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)}"
 
 name="${1:-}"
 if [[ ! "$name" =~ ^[a-z0-9][a-z0-9._-]*$ ]]; then
