@@ -12,7 +12,7 @@ Rules: AGENTS.md sections 2-4. This skill ends at the plan acceptance gate.
 ## Steps
 
 1. Re-read the live issue, its comments and linked issues. Confirm it is accepted (Ready) and has no blocking `OPEN:` item.
-2. Read the code paths involved and the relevant docs. Note interfaces and contracts the change must keep.
+2. Read the code paths involved and the relevant docs. Note interfaces and contracts the change must keep. Check every option against the Project part conventions (P2) and the accepted ADRs. Name any conflict in the plan; never recommend an option that breaks P2 without saying so.
 3. Write the plan in 2-4 points: what changes where, in which order, which tests prove each acceptance criterion.
 4. If materially different approaches exist, compare them in a table (option, pros, cons, when to choose), recommend one and say why in one or two sentences.
 5. List risks and how each is detected (test, benchmark, review focus).

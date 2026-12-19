@@ -50,6 +50,8 @@ Gates:
 2. **Plan acceptance (M, L):** explicit approval of the plan before editing code. S tasks proceed after issue acceptance.
 3. **PR acceptance:** explicit approval of the reviewed PR before squash merge. Approval of the issue or plan is not approval of the PR. Material changes after approval require renewed acceptance.
 
+When a sub-issue of an accepted parent is Done and the next sub-issue in the accepted order is still a draft, write its full template right away and ask for acceptance. Drafting is not a gate.
+
 After an approval, work autonomously within the approved scope (fetching, analysis, editing, testing, fixing failures). Do not ask for the same approval again. If a blocker or significant change invalidates an accepted decision, stop the affected work, explain the impact and obtain a new decision. Never substitute agent approval for Dominik's.
 
 ```mermaid
@@ -239,7 +241,7 @@ Output: findings ordered by severity (Critical, High, Medium, Low), with file an
 
 ## 8. Handoff and continuity
 
-At each gate or handoff, report briefly in Polish: issue and PR links, state, target and head revisions, work done, actual test and review results, blockers and the next decision. Keep detailed evidence in GitHub. When resuming, re-read the live issue, PR and branch state first; Dominik or another agent may have moved the work on.
+At each gate or handoff, report briefly in Polish: issue and PR links, state, target and head revisions, work done, actual test and review results, blockers and the next decision. Ask one gate question per message. If a decision and a PR acceptance are both pending, ask for both in one line, e.g. `Odpowiedz: <opcja> + Tak/Nie`. Keep detailed evidence in GitHub. When resuming, re-read the live issue, PR and branch state first; Dominik or another agent may have moved the work on.
 
 ## 9. Agent-specific notes
 
