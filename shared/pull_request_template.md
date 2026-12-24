@@ -1,5 +1,5 @@
 Closes #
-<!-- Use "Refs #" instead for a partial PR of a split ticket or a PR to an integration branch. -->
+<!-- Use "Refs #" instead for a partial PR of a split ticket, a PR to an integration branch, or when an issue item can only be checked after merge. -->
 
 ## What changed
 
