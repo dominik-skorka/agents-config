@@ -1,6 +1,6 @@
 ---
 name: merge-pr
-description: Squash merge a PR that Dominik accepted at a specific head revision, then verify the default branch after merge (AGENTS.md sections 4, 5, 7). Use only after Dominik's explicit acceptance of the PR.
+description: Squash merge a PR that Dominik accepted at a specific head revision, then verify the default branch after merge (AGENTS.md sections 4, 5, 7). Use only after Dominik's explicit acceptance of the PR. For a release PR (chore(release)) use publish-release instead.
 ---
 
 # Merge PR (role: Integrator)
@@ -11,9 +11,10 @@ Rules: AGENTS.md sections 2 (gate 3), 4, 5, 7.
 
 ## Preconditions (all required; otherwise stop and report)
 
+- A release PR (`chore(release): vX.Y.Z`) is merged only from `publish-release`, which has further conditions. If you came here directly, switch to it.
 - Dominik explicitly accepted this PR at the current head SHA. Acceptance of an earlier head does not count.
 - All required checks passed on that head; the branch is up to date with the target.
-- Independent review done; correctness findings resolved. Only a release PR under the exception in AGENTS.md section 6 needs none; `publish-release` checks its diff.
+- Independent review done; correctness findings resolved. Only a release PR under the exception in AGENTS.md section 6 needs none.
 - With `Closes #N`: every checklist item in the issue is ticked or waived by Dominik, and `How to verify` is filled in.
 - No unresolved blocking items in the PR or issue.
 

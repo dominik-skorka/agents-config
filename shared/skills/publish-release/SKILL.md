@@ -9,12 +9,14 @@ description: Publish a version whose release PR Dominik accepted - merge it, ver
 
 Rules: AGENTS.md sections 1, 2 (gate 3), 4, 5, 6.
 
-## Preconditions (all required; otherwise stop and report)
+## Preconditions of steps 1-4 (all required; otherwise stop and report)
+
+For a release that failed, was not finished or turned out faulty, go to "When something fails".
 
 - `.github/workflows/ci.yml` on the default branch has a job `release`. Without it, stop before the merge: nothing would be published.
 - Dominik accepted the release PR `chore(release): vX.Y.Z` at its current head SHA.
 - All required checks passed on that head, and the branch is up to date.
-- The diff has only version fields, those of the project's own packages in lock files, and the changelog. No dependency changed. With anything else in it, such as the pins and the manifest of a product release, the independent review approved it.
+- The diff has only the project's own version (in the files the Project part lists, and its own packages in lock files) and the changelog. No dependency changed. For a PR made by `compose-release` it also has the pins and the manifest, and the independent review approved it. Anything else needs its own issue and PR: stop.
 - The tag `vX.Y.Z` does not exist.
 
 ## Steps
@@ -30,7 +32,7 @@ Rules: AGENTS.md sections 1, 2 (gate 3), 4, 5, 6.
 
 ## When something fails
 
-- **Checks fail after the merge:** nothing was published. Follow `revert-change`; there is no issue to reopen, so record it in the release PR.
+- **Checks fail after the merge:** look whether the tag exists; checks of another workflow may fail after `release` ran. If it exists, treat the version as a faulty published release. If not, nothing was published: follow `revert-change`; there is no issue to reopen, so record it in the release PR.
 - **The job `release` failed or was cancelled:** find the cause, then rerun that job on the same commit. Do not publish from a later commit and do not create the tag by hand.
 - **A published release is faulty:** never move, delete or reuse its tag. Propose to Dominik a warning at the top of its release text and a PATCH release with the fix or the revert. Edit the text only after Dominik agrees.
 

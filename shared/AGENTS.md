@@ -141,7 +141,7 @@ Status vocabulary: Draft, Ready, In Progress, Paused (set by Dominik), In Review
 - Before editing, inspect `git status`, the current branch, upstream and recent changes. Preserve Dominik's and other agents' work. Never use destructive reset, force push or branch deletion to resolve an unexpected state.
 - Open a Draft PR while verification or review is pending. Include the issue link, scope, approach, risks, evidence, documentation and open blockers. Use `Closes #<number>`; for a ticket split over several PRs use `Refs #<number>` and `Closes #<number>` only in the last one.
 - Merge only the accepted head revision, with all required checks passing and no unresolved blocking findings. Squash merge, verify the merge commit, confirm the task branch was deleted. Auto-merge is not a substitute for acceptance.
-- Releases are tagged `vMAJOR.MINOR.PATCH`, pre-releases with the suffix `-beta.N` or `-rc.N`. A release PR (`chore(release): vX.Y.Z`, branch `chore/release-X.Y.Z`) needs no issue. Dominik's acceptance of its head revision is also the consent to publish that version, not to deploy it. CI creates the tag; published tags are never moved, deleted or reused.
+- Releases are tagged `vMAJOR.MINOR.PATCH`, pre-releases with the suffix `-beta.N` or `-rc.N`. A release PR (`chore(release): vX.Y.Z`, branch `chore/release-X.Y.Z`) needs no issue. It contains only what `prepare-release` or `compose-release` lists; any other change needs its own issue and PR first. No other PR changes the project's version, except to set or reset a `-dev` version where the Project part says so. Dominik's acceptance of its head revision is also the consent to publish that version, not to deploy it. CI creates the tag; published tags are never moved, deleted or reused.
 
 ### Default branch protection
 
@@ -170,7 +170,7 @@ For an L initiative whose outcome is uncertain (e.g. experiments evaluated by me
 
 Self-review is not the review gate. The independent review runs in a fresh agent session (any agent) or a separate review agent with no implementation history. Give it the issue and PR numbers, target and head revisions, the accepted plan, these instructions and the test evidence. The reviewer reads the diff and surrounding code itself and does not rely on the implementer's conclusions.
 
-Exception: a release PR that changes only version fields (also those of the project's own packages in lock files) and the changelog needs no independent review; before the merge, `publish-release` checks that its diff has nothing else.
+Exception: a release PR made by `prepare-release` needs no independent review if it changes only the project's own version (in the files the Project part lists, and its own packages in lock files) and the changelog; before the merge, `publish-release` checks that its diff has nothing else. A release PR made by `compose-release` always needs the review.
 
 Review correctness, interfaces, state and concurrency, security, regressions, test quality, performance risks, documentation and acceptance criteria. Flag actionable defects introduced by the change, not speculation or unrelated pre-existing issues. Flag weakened tests and claims not backed by reproducible evidence.
 

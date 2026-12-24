@@ -11,23 +11,23 @@ Rules: AGENTS.md sections 1, 2, 4, 5 and "Releases" in the Project part (version
 
 ## Preconditions (otherwise stop and report)
 
-- `.github/workflows/ci.yml` on the default branch has a job `release`, and the Project part has a section "Releases". Otherwise the repository cannot publish yet: do steps 1-4 as a preview if Dominik wants it, create nothing, and say what is missing.
-- The latest commit of the default branch passed all its checks.
+- `.github/workflows/ci.yml` on the default branch has a job `release`, and the Project part has a section "Releases". Otherwise the repository cannot publish yet: give a preview: do steps 1-4, create nothing, and report the table of changes, the version with its reason, a draft of the changelog and what is missing.
+- The latest commit of the default branch passed all required checks.
 - No other release PR is open in this repository.
 - If there was a release before, its tag and GitHub Release exist. If not, finish it with `publish-release` first.
 
 ## Steps
 
-1. Fetch the full history and tags. Find the last release tag and list the squash commits since it, with their PRs. With no tag yet, this is the first release: take the version from the Project part and write a short changelog that says so.
+1. Fetch the full history and tags. Find the last full release tag (`vX.Y.Z` without a suffix) and list the squash commits since it, with their PRs. A pre-release does not count as a starting point: a full release describes everything since the last full one. With no such tag this is the first release: take the version from the Project part, skip step 3, and write a short changelog that says it is the first release and what the component does, without a list of past PRs.
 2. If nothing that users of the component notice has changed, say so and ask whether a release is still wanted.
 3. Read each PR, not only its title. Sort the changes: breaking, added, changed, fixed, internal, and any further kind the Project part names.
-4. Propose the version (SemVer 2.0.0). Before 1.0.0 a breaking change raises MINOR. The most significant change decides by the table in the Project part; name it. Dominik decides on 1.0.0.
+4. Propose the version (SemVer 2.0.0). Before 1.0.0 a breaking change raises MINOR. The most significant change decides by the table in the Project part; name it. A pre-release is `X.Y.Z-beta.N` or `-rc.N` of the version it prepares; a further one for the same version raises N. Dominik decides on 1.0.0.
 5. On a branch `chore/release-X.Y.Z` change only:
    - every version field the Project part lists, all to the same version;
    - the versions of the project's own packages in lock files, with the project's own tool; no dependency may change;
-   - `CHANGELOG.md`: a section `## X.Y.Z - YYYY-MM-DD` written for users, each entry linking its PR. Breaking changes come first and say what to do. Internal changes get one line together.
+   - `CHANGELOG.md` (create it if there is none): a section `## X.Y.Z - YYYY-MM-DD` written for users, each entry linking its PR. Breaking changes come first and say what to do. Internal changes get one line together. The date is that of the preparation. Run the project's formatter if it covers Markdown.
 6. Check that the diff contains nothing else and that the tag `vX.Y.Z` does not exist.
-7. Open the PR `chore(release): vX.Y.Z`. In the body: the version and why, the comparison link since the last tag, the changelog section, known problems.
+7. Open a Draft PR `chore(release): vX.Y.Z`. In the body, instead of the items of the PR template on issues and review: the version and why, the comparison link since the last full release (not for the first one), the changelog section, known problems (open bugs, and limits named in the PRs of step 3).
 8. Run `verify-change` on its head. The diff checked in step 6 needs no independent review.
 
 ## Output
