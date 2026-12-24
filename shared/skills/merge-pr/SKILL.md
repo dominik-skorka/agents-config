@@ -13,7 +13,7 @@ Rules: AGENTS.md sections 2 (gate 3), 4, 5, 7.
 
 - Dominik explicitly accepted this PR at the current head SHA. Acceptance of an earlier head does not count.
 - All required checks passed on that head; the branch is up to date with the target.
-- Independent review done; correctness findings resolved.
+- Independent review done; correctness findings resolved. Only a release PR under the exception in AGENTS.md section 6 needs none; `publish-release` checks its diff.
 - With `Closes #N`: every checklist item in the issue is ticked or waived by Dominik, and `How to verify` is filled in.
 - No unresolved blocking items in the PR or issue.
 
@@ -24,7 +24,7 @@ Rules: AGENTS.md sections 2 (gate 3), 4, 5, 7.
 3. Confirm the merge commit, the closed issue (when `Closes #N` applies) and the deleted task branch.
 4. Wait for all required checks on the merge commit on the target branch (fresh CI runners).
 5. If any post-merge check fails, write no `Done` or `Integrated` status; follow `revert-change` immediately.
-6. If all post-merge checks pass, comment in the issue: merge commit, accepted head, post-merge check results, remaining limitations. Start the comment with:
+6. If all post-merge checks pass, comment in the issue: merge commit, accepted head, post-merge check results, remaining limitations. For a release PR, which has no issue, comment in the PR without a status. Otherwise start the comment with:
    - `Status: Done` when the PR used `Closes #N` and merged into the default branch;
    - `Status: Integrated` when it merged into an integration branch;
    - `Status: Done` when the PR used `Refs #N` only because an item could be checked only after merge: run that check, tick the item and close the issue;
