@@ -55,7 +55,7 @@ flowchart TD
     H -->|Yes| I["Independent review in a fresh agent session"]
     I --> J{"Blocking findings resolved?"}
     J -->|No| F
-    J -->|Yes| K["Mark PR ready for review"]
+    J -->|Yes| K["Close issue items, write How to verify, mark PR ready"]
     K --> M{"Dominik accepts final PR revision?"}
     M -->|No| F
     M -->|Yes| N["Squash merge; Closes # closes the issue"]
