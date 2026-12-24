@@ -109,6 +109,9 @@ Write "Not Applicable" if a list is empty.
 
 ### New documents to create
 - [ ] <path or link>: <purpose>
+
+## How to verify
+Steps and expected results, or "Not Applicable: <reason>".
 EOF
 
 cp "$root/shared/pull_request_template.md" .github/pull_request_template.md

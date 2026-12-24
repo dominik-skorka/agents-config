@@ -8,6 +8,7 @@ Commands, revisions and results, or screenshot. Workflow URLs.
 
 ## Checklist
 - [ ] Acceptance criteria met
+- [ ] Issue checklist items ticked or waived, `How to verify` filled in
 - [ ] Unit tests added or updated (or the reason for none is given above)
 - [ ] Bug fix: regression test shown failing before and passing after the fix
 - [ ] Tests pass
