@@ -99,3 +99,7 @@ gitGraph
     checkout main
     merge fix/15-timezone-retry id: "squash #15 again" tag: "v0.2.0"
 ```
+
+## License
+
+[MIT](LICENSE)
