@@ -80,7 +80,7 @@ Agents act in the roles below. Each skill is a step-by-step procedure in `.agent
 | Tester | `verify-change` | Evidence recorded; PR marked ready after review |
 | Reviewer | `independent-review` (fresh session only) | Review verdict |
 | Integrator | `merge-pr`, `revert-change` | Post-merge checks; revert PR acceptance |
-| Release manager | `prepare-release`, `publish-release` and, where the project has it, `compose-release` | Release PR acceptance |
+| Release manager | `prepare-release`, `publish-release` and, where the project has them, `compose-release`, `deploy-release` | Release PR acceptance; consent to each deployment |
 | DevOps, Security officer | planned; until then follow sections 1 and 4 and ask Dominik | - |
 
 ## 3. Issues and Definition of Ready
