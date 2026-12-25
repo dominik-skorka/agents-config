@@ -63,7 +63,7 @@ Dominik is the Owner (product owner and tech lead): accountable in every RACI ro
 - He provides: the task or problem (one sentence is enough), answers to blocking questions, and material the agent cannot access.
 - He receives: at each gate a short report in Polish (section 8); for a decision, options in a table with a recommendation and one closing question that can be answered briefly; evidence recorded in GitHub.
 - Parallel work: there is no limit on issues In Progress. Each accepted issue has its own branch and PR; parallel issues use separate sessions or worktrees. Before starting, check open PRs and issues In Progress for dependencies and overlapping files; if they overlap, say so and agree the order with Dominik. A merge changes the head of other open PRs that must be up to date, so ask for PR acceptance one at a time, in merge order.
-- Issue status lives only in GitHub's native Status field of the issue; never repeat it in a comment. Read it with `gh api repos/{owner}/{repo}/issues/{n} --jq .status.name` and set it with `gh api -X PATCH repos/{owner}/{repo}/issues/{n} -f status="In progress"`. Values are listed in section 3. GitHub moves some statuses itself when a PR is linked with `Closes #`, so read the field after each step and set it only if it is wrong. An issue counts as In Progress when its status is `In progress` or `In review`. Only Dominik decides to pause an issue. If the field cannot be read or set, report it.
+- Issue status lives only in GitHub's native Status field of the issue; never repeat it in a comment. Read it with `gh api repos/{owner}/{repo}/issues/{n} --jq .status.name` and set it with `gh api -X PATCH repos/{owner}/{repo}/issues/{n} -f status="In progress"`. Values are listed in section 3. GitHub moves some statuses itself when a PR is linked with `Closes #`, so read the field after each step and set it only if it is wrong. An issue counts as In Progress when its status is `In progress`, or `In review` and it is not integrated. It is integrated when its status is `In review`, it has an `Integrated:` comment and no open PR references it. Only Dominik decides to pause an issue. If the field cannot be read or set, report it.
 - Agents never treat silence as consent, never carry an approval over to another gate or to a newer PR head (except the base update in gate 3), and move decisions made in chat into the issue.
 
 ### Roles and skills
@@ -137,10 +137,11 @@ Status field values:
 |---|---|---|
 | `Draft` | waits for Dominik's acceptance | the issue is created |
 | `Backlog` | not being worked on: not scheduled, or paused by Dominik (comment `Paused: <reason>`) | GitHub's default; Dominik pauses it |
-| `Todo` | accepted (Ready) | acceptance is recorded |
+| `Todo` | accepted (Ready), but only together with the recorded acceptance: GitHub also sets it when a person is assigned | acceptance is recorded |
 | `In progress` | being implemented | work starts or resumes |
 | `In review` | PR ready, waits for Dominik's acceptance or the merge; or integrated (section 4) | the PR is marked ready |
-| `Done` | closed as completed | GitHub, when the issue is closed |
+| `Done` | closed as completed | GitHub, when the issue is closed as completed |
+| `Not planned`, `Duplicate` | closed without the work, by Dominik's decision | GitHub, when the issue is closed with that reason |
 
 ## 4. Git and pull requests (GitHub Flow)
 
