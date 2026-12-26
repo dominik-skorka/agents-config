@@ -2,6 +2,8 @@
 
 Shared rules for working with coding agents (Claude Code, Codex and others) across Dominik's projects.
 
+One project that uses them is [Gomoku](https://github.com/dominik-skorka/gomoku-deploy): start there for the map of its repositories and the documentation of the whole.
+
 | Path | Content |
 |---|---|
 | `shared/AGENTS.md` | General collaboration rules (sections 1-9) |
