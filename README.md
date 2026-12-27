@@ -105,3 +105,8 @@ gitGraph
 ## License
 
 [MIT](LICENSE)
+
+## AI diligence statement
+
+This project is developed with AI assistance. See the
+[AI diligence statement of the project](https://github.com/dominik-skorka/gomoku-deploy#ai-diligence-statement).
