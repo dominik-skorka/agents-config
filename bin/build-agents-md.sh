@@ -22,7 +22,6 @@ done
 
 { cat "$general"; echo; cat "$project"; } > "$repo/AGENTS.md"
 size=$(wc -c < "$repo/AGENTS.md")
-(( size <= 32768 )) || echo "WARNING: AGENTS.md is $size bytes, above the Codex default limit of 32768." >&2
 echo "Built: $repo/AGENTS.md ($size bytes)"
 
 skills_out="$repo/.agents/skills"
